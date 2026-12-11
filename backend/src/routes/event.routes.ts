@@ -6,6 +6,7 @@ import {
   searchEvents,
   updateEvent,
 } from '../controllers/event.controller';
+import { addSeats, bookTickets } from '../controllers/booking.controller';
 import { adminOnly, authenticate } from '../middleware/auth.middleware';
 
 const router = Router();
@@ -19,5 +20,7 @@ router.get('/', listUpcomingEvents);
 router.post('/', adminOnly, createEvent);
 router.put('/:id', adminOnly, updateEvent);
 router.delete('/:id', adminOnly, deleteEvent);
+router.post('/:id/book', bookTickets);
+router.post('/:id/add-seats', adminOnly, addSeats);
 
 export default router;

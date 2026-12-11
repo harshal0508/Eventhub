@@ -5,6 +5,7 @@ import { env } from './config/env';
 import { prisma } from './lib/prisma';
 import authRoutes from './routes/auth.routes';
 import eventRoutes from './routes/event.routes';
+import bookingRoutes from './routes/booking.routes';
 import { errorHandler } from './middleware/errorHandler';
 
 export function createApp() {
@@ -32,6 +33,7 @@ export function createApp() {
 
   app.use('/api/auth', authRoutes);
   app.use('/api/events', eventRoutes);
+  app.use('/api/bookings', bookingRoutes);
 
   app.use(errorHandler);
 
