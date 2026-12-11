@@ -175,6 +175,12 @@ describe('Auth Form Validation & Route Guards', () => {
     await user.click(screen.getByRole('button', { name: /sign in/i }));
     expect(auth.login).not.toHaveBeenCalled();
     expect(screen.getByText(/valid email/i)).toBeInTheDocument();
+
+    await user.type(screen.getByPlaceholderText('Enter your mail address'), 'user@yahoo.com');
+    await user.type(screen.getByLabelText(/password/i), 'Password123!');
+    await user.click(screen.getByRole('button', { name: /sign in/i }));
+    expect(auth.login).not.toHaveBeenCalled();
+    expect(screen.getByText(/@gmail\.com/i)).toBeInTheDocument();
   });
 
   it('validates RegisterPage password length before submitting', async () => {

@@ -17,8 +17,13 @@ export function LoginPage() {
     e.preventDefault();
     setError('');
 
-    if (!email.trim() || !email.includes('@')) {
+    const normalizedEmail = email.trim().toLowerCase();
+    if (!normalizedEmail || !normalizedEmail.includes('@')) {
       setError('Please enter a valid email address');
+      return;
+    }
+    if (!normalizedEmail.endsWith('@gmail.com') || normalizedEmail.startsWith('@')) {
+      setError('Only @gmail.com email addresses are allowed');
       return;
     }
     if (!password) {
@@ -106,7 +111,7 @@ export function LoginPage() {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@example.com"
+                placeholder="Enter your mail address"
                 className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder-slate-400 shadow-sm focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500/20"
               />
             </div>
