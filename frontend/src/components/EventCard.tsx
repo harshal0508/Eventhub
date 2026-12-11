@@ -78,16 +78,18 @@ export function EventCard({ event, onBook }: EventCardProps) {
     <article className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-900/5">
       {/* Visual Category Header with Fading Event Image */}
       <div className={`relative h-36 bg-gradient-to-br ${theme.banner} p-4 text-white`}>
-        <img
-          src={imageSrc}
-          alt={event.name}
-          loading="lazy"
-          className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-        />
-        {/* Top scrim for badge legibility */}
-        <div className="absolute inset-0 bg-gradient-to-b from-slate-950/55 via-slate-950/15 to-transparent" />
-        {/* Smooth bottom fade into white card body */}
-        <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-white via-white/55 to-transparent" />
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          <img
+            src={imageSrc}
+            alt={event.name}
+            loading="lazy"
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+          {/* Top scrim for badge legibility */}
+          <div className="absolute inset-0 bg-gradient-to-b from-slate-950/55 via-slate-950/15 to-transparent" />
+          {/* Smooth bottom fade into white card body */}
+          <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-white via-white/55 to-transparent" />
+        </div>
 
         <div className="relative z-10 flex items-start justify-between">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-950/55 px-3 py-1 text-xs font-bold capitalize text-white backdrop-blur-md">

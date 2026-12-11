@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Search, SlidersHorizontal, CalendarX2, RotateCcw } from 'lucide-react';
+import { Search, SlidersHorizontal, CalendarX2, RotateCcw, CalendarDays } from 'lucide-react';
 import { api, ApiError, SearchFilters } from '../services/api';
 import { EventItem } from '../types';
 import { EventCard } from '../components/EventCard';
@@ -89,11 +89,8 @@ export function EventsDashboardPage() {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(249,115,22,0.4),_transparent_50%),radial-gradient(circle_at_bottom_left,_rgba(99,102,241,0.35),_transparent_55%)]" />
         <div className="relative z-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold text-orange-200 backdrop-blur-md">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-orange-400 opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-orange-500" />
-              </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold text-orange-200 backdrop-blur-md">
+              <CalendarDays className="h-3.5 w-3.5 text-orange-400" />
               Live &amp; Upcoming
             </span>
             <h1 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">

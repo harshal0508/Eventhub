@@ -14,7 +14,7 @@ export function App() {
     <AuthProvider>
       <ToastProvider>
         <BrowserRouter>
-          <div className="min-h-screen bg-[#FAF9F6] text-slate-900">
+          <div className="min-h-screen bg-[#F6F6EF] text-slate-900">
             <Navbar />
             <main>
               <Routes>
