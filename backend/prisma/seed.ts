@@ -35,6 +35,24 @@ async function main() {
       seatsAvailable: 250,
     },
     {
+      code: 'EVT-CON-02',
+      name: 'Midnight Jazz & Soul Sessions',
+      venue: 'Blue Note Jazz Club, Chicago',
+      category: 'concert',
+      startsAt: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000),
+      price: 65,
+      seatsAvailable: 18,
+    },
+    {
+      code: 'EVT-CON-03',
+      name: 'Echoes of Indie Rock Festival',
+      venue: 'Red Rocks Amphitheatre, Colorado',
+      category: 'concert',
+      startsAt: new Date(Date.now() + 26 * 24 * 60 * 60 * 1000),
+      price: 145,
+      seatsAvailable: 0,
+    },
+    {
       code: 'EVT-CONF-01',
       name: 'Cloud & AI Architecture Summit',
       venue: 'Moscone Center, San Francisco',
@@ -42,6 +60,15 @@ async function main() {
       startsAt: new Date(Date.now() + 21 * 24 * 60 * 60 * 1000),
       price: 299,
       seatsAvailable: 400,
+    },
+    {
+      code: 'EVT-CONF-02',
+      name: 'Full-Stack Craft & TDD Conf',
+      venue: 'Austin Convention Center, Austin',
+      category: 'conference',
+      startsAt: new Date(Date.now() + 12 * 24 * 60 * 60 * 1000),
+      price: 199,
+      seatsAvailable: 8,
     },
     {
       code: 'EVT-SPT-01',
@@ -53,6 +80,15 @@ async function main() {
       seatsAvailable: 500,
     },
     {
+      code: 'EVT-SPT-02',
+      name: 'Grand Slam Night Finals',
+      venue: 'Arthur Ashe Stadium, New York',
+      category: 'sports',
+      startsAt: new Date(Date.now() + 9 * 24 * 60 * 60 * 1000),
+      price: 210,
+      seatsAvailable: 32,
+    },
+    {
       code: 'EVT-THT-01',
       name: 'The Phantom Symphony',
       venue: 'Royal Opera House, London',
@@ -60,6 +96,15 @@ async function main() {
       startsAt: new Date(Date.now() + 10 * 24 * 60 * 60 * 1000),
       price: 95,
       seatsAvailable: 120,
+    },
+    {
+      code: 'EVT-THT-02',
+      name: 'Hamlet: Modern Adaptation',
+      venue: 'National Theatre, London',
+      category: 'theatre',
+      startsAt: new Date(Date.now() + 17 * 24 * 60 * 60 * 1000),
+      price: 75,
+      seatsAvailable: 6,
     },
   ];
 
