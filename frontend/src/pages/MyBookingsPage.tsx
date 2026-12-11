@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { BookmarkX } from 'lucide-react';
+import { BookmarkX, Ticket } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { api, ApiError } from '../services/api';
 import { BookingItem } from '../types';
@@ -45,15 +45,23 @@ export function MyBookingsPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
-      <div>
-        <h1 className="text-3xl font-extrabold tracking-tight text-white">My Bookings</h1>
-        <p className="mt-1 text-sm text-slate-400">
-          View your ticket reservations and manage upcoming cancellations
-        </p>
+      <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+        <div>
+          <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">My Tickets</h1>
+          <p className="mt-1 text-sm text-slate-500">
+            Your confirmed reservations and cancellation history
+          </p>
+        </div>
+        {!loading && bookings.length > 0 && (
+          <span className="inline-flex items-center gap-1.5 self-start rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-bold text-slate-700 shadow-sm">
+            <Ticket className="h-3.5 w-3.5 text-orange-500" />
+            {bookings.length} {bookings.length === 1 ? 'Booking' : 'Bookings'}
+          </span>
+        )}
       </div>
 
       {error && (
-        <div className="mt-6 rounded-xl border border-rose-500/30 bg-rose-500/10 p-4 text-sm text-rose-200">
+        <div className="mt-6 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm font-medium text-rose-700">
           {error}
         </div>
       )}
@@ -63,20 +71,20 @@ export function MyBookingsPage() {
           {[1, 2].map((n) => (
             <div
               key={n}
-              className="h-32 animate-pulse rounded-2xl border border-slate-800 bg-slate-900/60"
+              className="h-32 animate-pulse rounded-2xl border border-slate-200 bg-white"
             />
           ))}
         </div>
       ) : bookings.length === 0 ? (
-        <div className="mt-12 flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-800 bg-slate-900/40 p-12 text-center">
-          <BookmarkX className="h-10 w-10 text-slate-500" />
-          <h3 className="mt-3 text-lg font-semibold text-white">No bookings yet</h3>
-          <p className="mt-1 text-sm text-slate-400">
-            Explore upcoming events and reserve your first tickets.
+        <div className="mt-12 flex flex-col items-center justify-center rounded-3xl border border-dashed border-slate-300 bg-white p-14 text-center">
+          <BookmarkX className="h-11 w-11 text-slate-400" />
+          <h3 className="mt-3 text-lg font-bold text-slate-900">No tickets yet</h3>
+          <p className="mt-1 text-sm text-slate-500">
+            Explore upcoming events and reserve your first seats.
           </p>
           <Link
             to="/"
-            className="mt-4 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500"
+            className="mt-5 rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-bold text-white hover:bg-orange-600"
           >
             Browse Events
           </Link>

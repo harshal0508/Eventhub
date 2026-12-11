@@ -32,23 +32,23 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
           <div
             key={toast.id}
             role="status"
-            className={`animate-scale-in flex items-center gap-3 rounded-xl border px-4 py-3 shadow-xl backdrop-blur-md ${
+            className={`animate-scale-in flex items-center gap-3 rounded-xl border px-4 py-3 shadow-lg ${
               toast.type === 'success'
-                ? 'border-emerald-500/30 bg-emerald-950/90 text-emerald-100'
-                : 'border-rose-500/30 bg-rose-950/90 text-rose-100'
+                ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
+                : 'border-rose-200 bg-rose-50 text-rose-900'
             }`}
           >
             {toast.type === 'success' ? (
-              <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-400" />
+              <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-600" />
             ) : (
-              <AlertCircle className="h-5 w-5 shrink-0 text-rose-400" />
+              <AlertCircle className="h-5 w-5 shrink-0 text-rose-600" />
             )}
-            <p className="text-sm font-medium flex-1">{toast.message}</p>
+            <p className="text-sm font-semibold flex-1">{toast.message}</p>
             <button
               type="button"
               onClick={() => setToasts((prev) => prev.filter((t) => t.id !== toast.id))}
               aria-label="Dismiss notification"
-              className="text-slate-400 hover:text-white"
+              className="text-slate-400 hover:text-slate-700"
             >
               <X className="h-4 w-4" />
             </button>
