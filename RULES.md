@@ -18,7 +18,7 @@
 ## Commits
 - Conventional commits: test:, feat:, refactor:, chore:, docs:.
 - Every AI-assisted commit ends with two blank lines and:
-  Co-authored-by: Antigravity (Gemini) <AI@users.noreply.github.com>
+  Co-authored-by: Antigravity (Gemini) <antigravity-ai@example.com>
 
 ## Database
 - Tests use a real PostgreSQL test database (never in-memory).
