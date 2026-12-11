@@ -1,6 +1,7 @@
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { Ticket, LogOut, ShieldCheck, Calendar, BookmarkCheck } from 'lucide-react';
+import { LogOut, ShieldCheck, Calendar, BookmarkCheck } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { BrandLogo } from './BrandLogo';
 
 export function Navbar() {
   const { user, logout } = useAuth();
@@ -23,11 +24,8 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/85 backdrop-blur-lg">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
-        <Link to="/" className="flex items-center gap-2.5 text-slate-900">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-orange-500 to-rose-600 shadow-md shadow-orange-500/20">
-            <Ticket className="h-5 w-5 text-white" />
-          </div>
-          <span className="text-xl font-extrabold tracking-tight">EventHub</span>
+        <Link to="/" className="flex items-center">
+          <BrandLogo size="sm" />
         </Link>
 
         <nav className="flex items-center gap-1 rounded-full bg-slate-100/80 p-1">

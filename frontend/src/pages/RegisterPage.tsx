@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Ticket, UserPlus, Sparkles } from 'lucide-react';
+import { UserPlus } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { ApiError } from '../services/api';
+import { BrandLogo } from '../components/BrandLogo';
 
 export function RegisterPage() {
   const { register, loading } = useAuth();
@@ -43,16 +44,16 @@ export function RegisterPage() {
       {/* Left Editorial Showcase */}
       <div className="relative hidden flex-col justify-between overflow-hidden bg-slate-900 p-12 text-white lg:flex">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(99,102,241,0.35),_transparent_55%),radial-gradient(circle_at_bottom_right,_rgba(249,115,22,0.3),_transparent_55%)]" />
-        <div className="relative z-10 flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-orange-500 to-rose-600 shadow-lg">
-            <Ticket className="h-5 w-5 text-white" />
-          </div>
-          <span className="text-xl font-extrabold tracking-tight">EventHub</span>
+        <div className="relative z-10">
+          <BrandLogo inverted />
         </div>
 
         <div className="relative z-10 max-w-md space-y-5">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-orange-300 backdrop-blur-md">
-            <Sparkles className="h-3.5 w-3.5" />
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold text-orange-200 backdrop-blur-md">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-orange-400 opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-orange-500" />
+            </span>
             Join EventHub
           </span>
           <h2 className="text-4xl font-extrabold leading-tight tracking-tight">
@@ -72,11 +73,8 @@ export function RegisterPage() {
       {/* Right Form Panel */}
       <div className="flex items-center justify-center px-6 py-12 sm:px-12">
         <div className="w-full max-w-md">
-          <div className="flex items-center gap-2.5 lg:hidden mb-8">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-orange-500 to-rose-600">
-              <Ticket className="h-5 w-5 text-white" />
-            </div>
-            <span className="text-xl font-extrabold tracking-tight text-slate-900">EventHub</span>
+          <div className="mb-8 lg:hidden">
+            <BrandLogo size="sm" />
           </div>
 
           <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">
