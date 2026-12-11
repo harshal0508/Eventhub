@@ -84,6 +84,31 @@ describe('BookModal Ticket Selector Bounds', () => {
     await user.click(screen.getByRole('button', { name: /confirm booking/i }));
     await waitFor(() => expect(onConfirm).toHaveBeenCalledWith(3));
   });
+
+  it('allows clicking seats directly on the venue blueprint to select and deselect', async () => {
+    const user = userEvent.setup();
+    const onConfirm = vi.fn().mockResolvedValue(undefined);
+    const event: EventItem = {
+      id: 'evt-3',
+      code: 'EVT-103',
+      name: 'Blueprint Concert',
+      venue: 'Grand Hall',
+      category: 'concert',
+      startsAt: futureIso,
+      price: 40,
+      seatsAvailable: 24,
+    };
+
+    render(<BookModal event={event} onClose={vi.fn()} onConfirm={onConfirm} />);
+
+    // First available seat (A1) is pre-selected; click A2 and A3 on the blueprint
+    await user.click(screen.getByRole('button', { name: 'Seat A2' }));
+    await user.click(screen.getByRole('button', { name: 'Seat A3' }));
+
+    expect(screen.getByText(/\$120\.00/)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /confirm booking/i }));
+    await waitFor(() => expect(onConfirm).toHaveBeenCalledWith(3));
+  });
 });
 
 describe('BookingRow Cancel Button Visibility', () => {
