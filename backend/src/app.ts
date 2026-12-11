@@ -3,6 +3,8 @@ import cors from 'cors';
 import helmet from 'helmet';
 import { env } from './config/env';
 import { prisma } from './lib/prisma';
+import authRoutes from './routes/auth.routes';
+import { errorHandler } from './middleware/errorHandler';
 
 export function createApp() {
   const app = express();
@@ -26,6 +28,10 @@ export function createApp() {
       });
     }
   });
+
+  app.use('/api/auth', authRoutes);
+
+  app.use(errorHandler);
 
   return app;
 }
