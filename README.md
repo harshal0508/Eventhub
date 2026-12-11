@@ -86,7 +86,7 @@ npm run dev
 The API server runs at `http://localhost:4000` and Swagger UI is available at `http://localhost:4000/api/docs`.
 
 Default seeded admin credentials (from `.env.example`):
-- **Email:** `admin@eventhub.local`
+- **Email:** `admin.eventhub@gmail.com`
 - **Password:** `AdminPassword123!`
 
 ### 4. Frontend Setup
