@@ -4,6 +4,7 @@ import helmet from 'helmet';
 import { env } from './config/env';
 import { prisma } from './lib/prisma';
 import authRoutes from './routes/auth.routes';
+import eventRoutes from './routes/event.routes';
 import { errorHandler } from './middleware/errorHandler';
 
 export function createApp() {
@@ -30,6 +31,7 @@ export function createApp() {
   });
 
   app.use('/api/auth', authRoutes);
+  app.use('/api/events', eventRoutes);
 
   app.use(errorHandler);
 
