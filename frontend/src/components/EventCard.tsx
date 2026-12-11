@@ -8,29 +8,47 @@ interface EventCardProps {
 
 const categoryThemes: Record<
   string,
-  { banner: string; pill: string; icon: React.ComponentType<{ className?: string }> }
+  { banner: string; fallbackImage: string; icon: React.ComponentType<{ className?: string }> }
 > = {
   concert: {
     banner: 'from-rose-500 via-orange-500 to-amber-500',
-    pill: 'bg-rose-50 text-rose-700 border-rose-200',
+    fallbackImage: '/images/events/neon-horizon.jpg',
     icon: Music,
   },
   conference: {
     banner: 'from-blue-600 via-indigo-600 to-violet-600',
-    pill: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+    fallbackImage: '/images/events/cloud-ai.jpg',
     icon: Mic2,
   },
   sports: {
     banner: 'from-emerald-500 via-teal-500 to-cyan-600',
-    pill: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+    fallbackImage: '/images/events/premier-final.jpg',
     icon: Trophy,
   },
   theatre: {
     banner: 'from-purple-600 via-fuchsia-600 to-pink-500',
-    pill: 'bg-purple-50 text-purple-700 border-purple-200',
+    fallbackImage: '/images/events/phantom-symphony.jpg',
     icon: Drama,
   },
 };
+
+function resolveEventImage(event: EventItem, fallback: string): string {
+  const haystack = `${event.code} ${event.name}`.toLowerCase();
+  if (haystack.includes('jazz') || haystack.includes('soul')) return '/images/events/midnight-jazz.jpg';
+  if (haystack.includes('neon') || haystack.includes('world tour')) return '/images/events/neon-horizon.jpg';
+  if (haystack.includes('indie') || haystack.includes('rock')) return '/images/events/indie-rock.jpg';
+  if (haystack.includes('cloud') || haystack.includes('ai')) return '/images/events/cloud-ai.jpg';
+  if (haystack.includes('tdd') || haystack.includes('craft') || haystack.includes('stack')) {
+    return '/images/events/tdd-conf.jpg';
+  }
+  if (haystack.includes('premier') || haystack.includes('football')) return '/images/events/premier-final.jpg';
+  if (haystack.includes('slam') || haystack.includes('tennis')) return '/images/events/grand-slam.jpg';
+  if (haystack.includes('phantom') || haystack.includes('symphony') || haystack.includes('opera')) {
+    return '/images/events/phantom-symphony.jpg';
+  }
+  if (haystack.includes('hamlet')) return '/images/events/hamlet-theatre.jpg';
+  return fallback;
+}
 
 export function EventCard({ event, onBook }: EventCardProps) {
   const startDate = new Date(event.startsAt);
@@ -40,10 +58,11 @@ export function EventCard({ event, onBook }: EventCardProps) {
 
   const theme = categoryThemes[event.category.toLowerCase()] || {
     banner: 'from-slate-700 via-slate-800 to-slate-900',
-    pill: 'bg-slate-100 text-slate-700 border-slate-200',
+    fallbackImage: '/images/events/neon-horizon.jpg',
     icon: Ticket,
   };
   const CategoryIcon = theme.icon;
+  const imageSrc = resolveEventImage(event, theme.fallbackImage);
 
   const month = startDate.toLocaleString('en-US', { month: 'short' }).toUpperCase();
   const day = startDate.getDate();
@@ -57,29 +76,40 @@ export function EventCard({ event, onBook }: EventCardProps) {
 
   return (
     <article className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-900/5">
-      {/* Visual Category Header */}
-      <div className={`relative h-28 bg-gradient-to-br ${theme.banner} p-4 text-white`}>
-        <div className="flex items-start justify-between">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-xs font-bold capitalize backdrop-blur-md">
+      {/* Visual Category Header with Fading Event Image */}
+      <div className={`relative h-36 bg-gradient-to-br ${theme.banner} p-4 text-white`}>
+        <img
+          src={imageSrc}
+          alt={event.name}
+          loading="lazy"
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+        />
+        {/* Top scrim for badge legibility */}
+        <div className="absolute inset-0 bg-gradient-to-b from-slate-950/55 via-slate-950/15 to-transparent" />
+        {/* Smooth bottom fade into white card body */}
+        <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-white via-white/55 to-transparent" />
+
+        <div className="relative z-10 flex items-start justify-between">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-950/55 px-3 py-1 text-xs font-bold capitalize text-white backdrop-blur-md">
             <CategoryIcon className="h-3.5 w-3.5" />
             {event.category}
           </span>
-          <span className="rounded-lg bg-black/25 px-2.5 py-1 font-mono text-[11px] font-semibold tracking-wide backdrop-blur-md">
+          <span className="rounded-lg bg-slate-950/55 px-2.5 py-1 font-mono text-[11px] font-semibold tracking-wide text-white backdrop-blur-md">
             {event.code}
           </span>
         </div>
 
         {/* Floating Date Chip */}
-        <div className="absolute -bottom-5 left-5 flex h-14 w-14 flex-col items-center justify-center rounded-xl border border-slate-100 bg-white text-slate-900 shadow-md">
+        <div className="absolute -bottom-5 left-5 z-10 flex h-14 w-14 flex-col items-center justify-center rounded-xl border border-slate-100 bg-white text-slate-900 shadow-md">
           <span className="text-[10px] font-extrabold tracking-wider text-orange-600">{month}</span>
           <span className="text-xl font-extrabold leading-none">{day}</span>
         </div>
       </div>
 
       {/* Body */}
-      <div className="flex flex-1 flex-col justify-between px-5 pb-5 pt-8">
+      <div className="flex flex-1 flex-col justify-between px-5 pb-5 pt-7">
         <div>
-          <h3 className="text-lg font-extrabold tracking-tight text-slate-900 group-hover:text-orange-600 transition-colors">
+          <h3 className="text-lg font-extrabold tracking-tight text-slate-900 transition-colors group-hover:text-orange-600">
             {event.name}
           </h3>
 
