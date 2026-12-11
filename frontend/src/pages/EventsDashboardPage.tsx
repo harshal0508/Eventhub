@@ -23,7 +23,7 @@ export function EventsDashboardPage() {
   const [showFilters, setShowFilters] = useState(false);
 
   const [filters, setFilters] = useState<SearchFilters>({
-    name: '',
+    q: '',
     venue: '',
     category: '',
     minPrice: '',
@@ -72,7 +72,7 @@ export function EventsDashboardPage() {
 
   const resetFilters = () => {
     setFilters({
-      name: '',
+      q: '',
       venue: '',
       category: '',
       minPrice: '',
@@ -130,18 +130,18 @@ export function EventsDashboardPage() {
             <Search className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
             <input
               type="text"
-              aria-label="Search by event name"
-              placeholder="Search by event name..."
-              value={filters.name}
-              onChange={(e) => setFilters((f) => ({ ...f, name: e.target.value }))}
+              aria-label="Search events, venues, or cities"
+              placeholder="Search events, venues, or cities (e.g. London)..."
+              value={filters.q}
+              onChange={(e) => setFilters((f) => ({ ...f, q: e.target.value }))}
               className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-3.5 text-sm text-slate-900 placeholder-slate-400 focus:border-orange-500 focus:bg-white focus:outline-none"
             />
           </div>
 
           <input
             type="text"
-            aria-label="Filter by venue"
-            placeholder="Filter by venue..."
+            aria-label="Filter by venue or city"
+            placeholder="Filter by venue or city..."
             value={filters.venue}
             onChange={(e) => setFilters((f) => ({ ...f, venue: e.target.value }))}
             className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-orange-500 focus:bg-white focus:outline-none sm:w-56"

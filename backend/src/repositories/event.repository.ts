@@ -31,6 +31,13 @@ export class EventRepository {
   async search(query: SearchEventsQuery) {
     const where: Prisma.EventWhereInput = {};
 
+    if (query.q) {
+      where.OR = [
+        { name: { contains: query.q, mode: 'insensitive' } },
+        { venue: { contains: query.q, mode: 'insensitive' } },
+        { category: { contains: query.q, mode: 'insensitive' } },
+      ];
+    }
     if (query.name) {
       where.name = { contains: query.name, mode: 'insensitive' };
     }

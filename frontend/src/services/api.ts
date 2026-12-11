@@ -43,6 +43,7 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
 }
 
 export interface SearchFilters {
+  q?: string;
   name?: string;
   venue?: string;
   category?: string;

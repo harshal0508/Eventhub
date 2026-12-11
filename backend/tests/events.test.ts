@@ -241,6 +241,13 @@ describe('Events CRUD & Search Endpoints', () => {
         .set('Authorization', `Bearer ${userToken}`);
       expect(empty.status).toBe(200);
       expect(empty.body.events).toEqual([]);
+
+      const byQueryCity = await request(app)
+        .get('/api/events/search?q=blue%20note')
+        .set('Authorization', `Bearer ${userToken}`);
+      expect(byQueryCity.status).toBe(200);
+      expect(byQueryCity.body.events).toHaveLength(1);
+      expect(byQueryCity.body.events[0].code).toBe('SRCH-1');
     });
   });
 
